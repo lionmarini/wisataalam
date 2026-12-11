@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pesona Papua Barat Daya - Wisata</title>
+
+    <style>
+
+        /* =========================
+           1. PENGATURAN DASAR
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8f7;
+            color: #333;
+        }
+
+        /* =========================
+           2. HEADER DAN NAVIGASI
+        ========================= */
+
+        header {
+            background: #087e68;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffdf70;
+        }
+
+        /* =========================
+           3. HERO / BANNER
+        ========================= */
+
+        .hero {
+            min-height: 500px;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.45),
+                    rgba(0,0,0,0.45)
+                ),
+                url("gas.jpeg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 19px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f2b705;
+            color: #222;
+            padding: 13px 25px;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #d99e00;
+        }
+
+        /* =========================
+           4. BAGIAN UMUM
+        ========================= */
+
+        .container {
+            padding: 65px 8%;
+        }
+
+        .judul {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .judul h2 {
+            color: #087e68;
+            font-size: 30px;
+        }
+
+        .judul p {
+            color: #666;
+        }
+
+        /* =========================
+           5. TENTANG KAMI
+        ========================= */
+
+        .tentang {
+            text-align: center;
+            line-height: 1.8;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* =========================
+           6. PENCARIAN
+        ========================= */
+
+        .pencarian {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .pencarian input,
+        .pencarian select {
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            min-width: 220px;
+        }
+
+        /* =========================
+           7. KARTU DESTINASI
+        ========================= */
+
+        .daftar-wisata {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px
+                        rgba(0,0,0,0.10);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: #087e68;
+        }
+
+        .kategori {
+            color: #087e68;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        .detail-btn {
+            background: #087e68;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .detail-btn:hover {
+            background: #055c4d;
+        }
+
+        /* =========================
+           8. GALERI
+        ========================= */
+
+        .galeri {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .galeri img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .galeri img:hover {
+            transform: scale(1.03);
+        }
+
+        /* =========================
+           9. KONTAK
+        ========================= */
+
+        .kontak {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .kontak input,
+        .kontak textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: Arial;
+        }
+
+        .kontak textarea {
+            height: 120px;
+        }
+
+        /* =========================
+           10. FOOTER
+        ========================= */
+
+        footer {
+            background: #055c4d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* =========================
+           11. POPUP DETAIL
+        ========================= */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .close {
+            float: right;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           12. RESPONSIVE
+        ========================= */
+
+        @media(max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 45px 5%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>🌴 PESONA PAPUA BARAT DAYA</h2>
+
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#wisata">Destinasi</a>
+            <a href="#galeri">Galeri</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="beranda">
+
+        <h1>Jelajahi Keindahan Papua</h1>
+
+        <p>
+            Surga alam, budaya, dan petualangan
+            di Tanah Papua.
+        </p>
+
+        <a href="#wisata" class="btn">
+            Jelajahi Destinasi
+        </a>
+
+    </section>
+
+
+    <!-- TENTANG -->
+
+    <section class="container" id="tentang">
+
+        <div class="judul">
+            <h2>Tentang Kami</h2>
+            <p>Mengenal keindahan Papua Barat</p>
+        </div>
+
+        <div class="tentang">
+
+            <p>
+                Papua Barat memiliki kekayaan alam
+                yang luar biasa. Mulai dari pantai,
+                pulau-pulau tropis, pegunungan,
+                keanekaragaman hayati, hingga
+                budaya masyarakat adat.
+
+                Website Pesona Papua Barat hadir
+                untuk memperkenalkan berbagai
+                potensi pariwisata kepada masyarakat
+                Indonesia dan dunia.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DESTINASI -->
+
+    <section class="container" id="wisata">
+
+        <div class="judul">
+
+            <h2>Destinasi Wisata</h2>
+
+            <p>
+                Temukan destinasi wisata favorit Anda
+            </p>
+
+        </div>
+
+
+        <!-- PENCARIAN -->
+
+        <div class="pencarian">
+
+            <input
+                type="text"
+                id="cari"
+                placeholder="Cari nama destinasi..."
+                onkeyup="filterWisata()">
+
+            <select
+                id="kategoriFilter"
+                onchange="filterWisata()">
+
+                <option value="semua">
+                    Semua Kategori
+                </option>
+
+                <option value="pantai">
+                    Pantai
+                </option>
+
+                <option value="laut">
+                    Wisata Laut
+                </option>
+
+                <option value="alam">
+                    Wisata Alam
+                </option>
+
+                <option value="budaya">
+                    Wisata Budaya
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- DAFTAR WISATA -->
+
+        <div class="daftar-wisata" id="daftarWisata">
+
+
+            <!-- WISATA 1 -->
+
+            <div class="card" data-kategori="laut">
+
+                <img
+                    src="WhatsApp Image 2022-04-19 at 6.41.07 PM.jpeg"
+                    alt="Teluk Cenderawasih">
+
+                <div class="card-content">
+
+                    <span class="kategori">
+                        WISATA LAUT
+                    </span>
+
+                    <h3>Teluk Cenderawasih</h3>
+
+                    <p>
+                        Kawasan laut yang memiliki
+                        kekayaan terumbu karang,
+                        biota laut, dan keindahan
+                        alam bawah laut.
+                    </p>
+
+                    <button class="detail-btn"
+                        onclick="detailWisata(0)">
+                        Lihat Detail
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- WISATA 2 -->
+
+            <div class="card" data-kategori="budaya">
+
+                <img src="WhatsApp Image 2022-04-19 at 2.22.53 PM.jpeg"
+                    alt="Pulau Mansinam">
+
+                <div class="card-content">
+
+                    <span class="kategori">
+                        WISATA BUDAYA
+                    </span>
+
+                    <h3>Pulau Mansinam</h3>
+
+                    <p>
+                        Pulau bersejarah di Manokwari
+                        yang menjadi salah satu
+                        destinasi wisata religi
+                        dan sejarah Papua.
+                    </p>
+
+                    <button class="detail-btn"
+                        onclick="detailWisata(1)">
+                        Lihat Detail
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- WISATA 3 -->
+
+            <div class="card" data-kategori="alam">
+
+                <img
+                    src="claunau.jpeg"
+                    alt="Pegunungan Arfak">
+
+                <div class="card-content">
+
+                    <span class="kategori">
+                        WISATA ALAM
+                    </span>
+
+                    <h3>Pegunungan Arfak</h3>
+
+                    <p>
+                        Kawasan pegunungan dengan
+                        panorama alam, danau,
+                        serta keanekaragaman
+                        hayati yang menarik.
+                    </p>
+
+                    <button class="detail-btn"
+                        onclick="detailWisata(2)">
+                        Lihat Detail
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- WISATA 4 -->
+
+            <div class="card" data-kategori="pantai">
+
+                <img
+                    src="ney.jpeg"
+                    alt="Pantai Papua">
+
+                <div class="card-content">
+
+                    <span class="kategori">
+                        WISATA PANTAI
+                    </span>
+
+                    <h3>Pantai Pasir Putih</h3>
+
+                    <p>
+                        Pantai dengan pemandangan
+                        laut yang indah dan suasana
+                        yang cocok untuk bersantai.
+                    </p>
+
+                    <button class="detail-btn"
+                        onclick="detailWisata(3)">
+                        Lihat Detail
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="hasilKosong" style="display:none;text-align:center;">
+            Destinasi tidak ditemukan.
+        </p>
+
+    </section>
+
+
+    <!-- GALERI -->
+
+    <section class="container" id="galeri">
+
+        <div class="judul">
+
+            <h2>Galeri Wisata</h2>
+
+            <p>
+                Dokumentasi keindahan alam Papua
+            </p>
+
+        </div>
+
+        <div class="galeri">
+
+            <img
+                src="WhatsApp122225.png"
+                onclick="lihatGambar(this.src)"
+                alt="Pemandangan laut">
+
+            <img
+                src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700"
+                onclick="lihatGambar(this.src)"
+                alt="Pemandangan pantai">
+
+            <img
+                src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700"
+                onclick="lihatGambar(this.src)"
+                alt="Pemandangan alam">
+
+            <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700"
+                onclick="lihatGambar(this.src)"
+                alt="Pantai tropis">
+
+        </div>
+
+    </section>
+
+
+    <!-- KONTAK -->
+
+    <section class="container" id="kontak">
+
+        <div class="judul">
+
+            <h2>Hubungi Kami</h2>
+
+            <p>
+                Ada pertanyaan tentang wisata Papua?
+            </p>
+
+        </div>
+
+        <div class="kontak">
+
+            <form onsubmit="kirimPesan(event)">
+
+                <input
+                    type="text"
+                    id="nama"
+                    placeholder="Nama lengkap"
+                    required>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Alamat email"
+                    required>
+
+                <textarea
+                    id="pesan"
+                    placeholder="Tuliskan pesan Anda..."
+                    required></textarea>
+
+                <button type="submit" class="btn">
+                    Kirim Pesan
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- MODAL DETAIL -->
+
+    <div class="modal" id="modalDetail">
+
+        <div class="modal-content">
+
+            <span class="close"
+                onclick="tutupModal()">
+                &times;
+            </span>
+
+            <div id="isiDetail"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL GALERI -->
+
+    <div class="modal" id="modalGambar"
+         onclick="this.style.display='none'">
+
+        <div class="modal-content">
+
+            <img id="gambarBesar" src="" alt="Foto wisata">
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>PESONA PAPUA BARAT</h3>
+
+        <p>
+            Mengenal, Menjelajahi, dan
+            Melestarikan Keindahan Papua.
+        </p>
+
+        <p>
+            &copy; 2026 Pesona Papua Barat.
+            Hak Cipta Dilindungi.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // DATA DESTINASI WISATA
+
+        const dataWisata = [
+
+            {
+                nama: "Teluk Cenderawasih",
+                kategori: "Wisata Laut",
+                lokasi: "Papua Barat dan Papua",
+                deskripsi:
+                    "Taman Nasional Teluk Cenderawasih " +
+                    "merupakan kawasan konservasi laut " +
+                    "dengan ekosistem terumbu karang, " +
+                    "mangrove, dan beragam biota laut."
+            },
+
+            {
+                nama: "Pulau Mansinam",
+                kategori: "Wisata Budaya",
+                lokasi: "Manokwari, Papua Barat",
+                deskripsi:
+                    "Pulau Mansinam memiliki nilai " +
+                    "sejarah penting bagi masyarakat " +
+                    "Papua dan dikenal sebagai salah " +
+                    "satu destinasi wisata religi."
+            },
+
+            {
+                nama: "Pegunungan Arfak",
+                kategori: "Wisata Alam",
+                lokasi: "Pegunungan Arfak, Papua Barat",
+                deskripsi:
+                    "Pegunungan Arfak menawarkan " +
+                    "panorama pegunungan, danau, " +
+                    "serta kekayaan flora dan fauna."
+            },
+
+            {
+                nama: "Pantai Pasir Putih",
+                kategori: "Wisata Pantai",
+                lokasi: "Manokwari, Papua Barat",
+                deskripsi:
+                    "Destinasi pantai untuk menikmati " +
+                    "keindahan pesisir dan suasana " +
+                    "laut Papua Barat."
+            }
+
+        ];
+
+
+        // FUNGSI PENCARIAN DAN FILTER
+
+        function filterWisata() {
+
+            let input = document
+                .getElementById("cari")
+                .value.toLowerCase();
+
+            let kategori = document
+                .getElementById("kategoriFilter")
+                .value;
+
+            let cards = document
+                .querySelectorAll(".card");
+
+            let jumlah = 0;
+
+            cards.forEach(function(card) {
+
+                let nama = card
+                    .querySelector("h3")
+                    .innerText.toLowerCase();
+
+                let jenis = card.dataset.kategori;
+
+                let cocokNama = nama.includes(input);
+
+                let cocokKategori =
+                    kategori === "semua" ||
+                    jenis === kategori;
+
+                if (cocokNama && cocokKategori) {
+
+                    card.style.display = "block";
+                    jumlah++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            document.getElementById("hasilKosong")
+                .style.display =
+                jumlah === 0 ? "block" : "none";
+
+        }
+
+
+        // FUNGSI MENAMPILKAN DETAIL
+
+        function detailWisata(index) {
+
+            let wisata = dataWisata[index];
+
+            document.getElementById("isiDetail")
+                .innerHTML = `
+
+                    <h2>${wisata.nama}</h2>
+
+                    <p>
+                        <strong>Kategori:</strong>
+                        ${wisata.kategori}
+                    </p>
+
+                    <p>
+                        <strong>Lokasi:</strong>
+                        ${wisata.lokasi}
+                    </p>
+
+                    <p>
+                        ${wisata.deskripsi}
+                    </p>
+
+                `;
+
+            document.getElementById("modalDetail")
+                .style.display = "flex";
+
+        }
+
+
+        // FUNGSI MENUTUP POPUP
+
+        function tutupModal() {
+
+            document.getElementById("modalDetail")
+                .style.display = "none";
+
+        }
+
+
+        // FUNGSI GALERI
+
+        function lihatGambar(url) {
+
+            document.getElementById("gambarBesar")
+                .src = url;
+
+            document.getElementById("modalGambar")
+                .style.display = "flex";
+
+        }
+
+
+        // FUNGSI FORM KONTAK
+
+        function kirimPesan(event) {
+
+            event.preventDefault();
+
+            let nama = document
+                .getElementById("nama").value;
+
+            alert(
+                "Terima kasih " + nama +
+                "! Pesan Anda berhasil disimulasikan."
+            );
+
+            event.target.reset();
+
+        }
+
+
+        // MENUTUP MODAL DENGAN TOMBOL ESC
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                tutupModal();
+
+                document.getElementById("modalGambar")
+                    .style.display = "none";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
